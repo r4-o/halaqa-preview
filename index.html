@@ -2,7 +2,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; frame-src about:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src blob: data:; connect-src https://api.alquran.cloud https://cdn.islamic.network https://everyayah.com; media-src blob: data: https://cdn.islamic.network https://everyayah.com; form-action 'none'; base-uri 'none'">
 <title>حلقة | تجربة محلية مؤقتة</title>
 <style>body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#0f3d2d;color:white}header{font:14px/1.6 system-ui;text-align:center;padding:5px}iframe{display:block;width:100%;border:0;flex:1;background:#f7f1e3}a{color:#ffdc91;margin:0 6px}</style></head>
-<body><header>تجربة مؤقتة، استخدم بيانات وهمية فقط<br><a href="./">المعلّم</a> <a href="./?family">وليّ الأمر</a></header>
+<body><header>تجربة مؤقتة، استخدم بيانات وهمية فقط<br><a href="./">الدخول</a> <a href="./?family">وليّ الأمر</a></header>
 <iframe sandbox="allow-scripts allow-modals" title="حلقة التجريبية"></iframe>
 <template id="demo">&lt;!DOCTYPE html&gt;
 &lt;html lang="ar" dir="rtl"&gt;
@@ -1111,6 +1111,75 @@ html[data-theme=dark] .cert-it{background:#2b2719;border-color:#4a4330;color:#ec
 .w-btn:focus-visible,.w-more a:focus-visible{outline:2px solid #e2c48a;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.w-ring-c{animation:none;stroke-dashoffset:0}.w-seats circle{animation:none;opacity:1}}
 html.lite .w-ring-c{animation:none;stroke-dashoffset:0}html.lite .w-seats circle{animation:none;opacity:1}
+#login:has(.w-ring),#parent:has(.access-code){--flow:cubic-bezier(.22,.82,.22,1);padding:0;align-items:stretch;min-height:100svh;background:#082f26}
+#login .w-card:has(.w-ring),#parent #parBox:has(.access-code){isolation:isolate;display:flex;flex-direction:column;position:relative;max-width:560px;margin:0 auto;width:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:#0b382e;overflow:hidden;animation:none}
+#login .w-card:has(.w-ring){justify-content:flex-end;min-height:100svh}
+.entry-top{position:relative;display:grid;place-items:center;flex:1;min-height:270px;isolation:isolate;padding:32px 0 74px;background:radial-gradient(ellipse at 65% 0%,#1d634c,#0b382e 66%)}
+.entry-top .w-ring{width:clamp(142px,min(53vw,26svh),224px);margin:0;animation:hqLogo 1.65s var(--flow) both}
+.entry-top .w-title{font-size:clamp(50px,min(16vw,9svh),78px);animation:hqWord 1s .16s var(--flow) both!important}
+.entry-top .w-ring-c{animation-duration:1s;animation-delay:.06s}
+.entry-top .w-seats circle{animation-delay:calc(.48s + var(--i)*.044s)}
+@keyframes hqLogo{0%{opacity:0;transform:translateY(22svh) scale(.24) rotate(-35deg)}24%{opacity:1;transform:translateY(22svh) scale(.94)}55%{transform:translateY(22svh) scale(.87)}100%{transform:none}}
+@keyframes hqWord{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.entry-tide{position:absolute;inset:auto 0 -2px;height:clamp(128px,24svh,240px);pointer-events:none;z-index:-1;overflow:hidden;animation:hqTide 1s .79s var(--flow) both}
+.entry-tide svg{width:130%;height:100%;margin-right:-15%;display:block}
+.entry-tide path{animation:hqDrift 6s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.67s);transform-origin:center}
+@keyframes hqDrift{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+@keyframes hqTide{from{transform:translateY(105%) scaleY(.5)}to{transform:none}}
+.entry-paper{background:#fffcf4;color:#123e31;position:relative;padding:14px clamp(19px,6vw,36px) max(30px,env(safe-area-inset-bottom));animation:hqSheet 1s .82s var(--flow) both}
+.entry-paper:before{content:'';position:absolute;inset:-1px 0 auto;height:38px;transform:translateY(-94%);background:inherit;clip-path:ellipse(77% 100% at 70% 100%)}
+@keyframes hqSheet{from{transform:translateY(calc(100% + 45px))}to{transform:none}}
+.entry-paper h2{color:#103e30;font:700 33px/1.5 'Amiri',serif;margin:0 0 4px}
+.entry-paper .w-sub{color:#506d62;line-height:1.75;font-size:15px;margin:0 auto 21px}
+.entry-paper .w-btn{background:#10503c;border:1px solid #10503c;color:white;border-radius:18px;padding:13px 15px;box-shadow:0 6px 15px #1a55351a;animation:hqItem .65s 1.08s var(--flow) both;transition:scale .18s}
+.entry-paper .w-btn:active{scale:.97}
+.entry-paper .w-btn:after{content:'‹';margin-inline-start:auto;font:26px/1 sans-serif}
+.entry-paper .w-bt small{color:#d8e9df}
+.entry-paper .w-btn.w-par{background:#f1f5ee;color:#114230;border-color:#cdddcf;animation-delay:1.17s;box-shadow:none}
+.entry-paper .w-par .w-g{background:#e2ece1}
+.entry-paper .w-par .w-key svg{stroke:#155640}
+.entry-paper .w-par small{color:#50685c}
+.entry-paper .w-more{gap:16px;flex-wrap:wrap;margin-top:20px;animation:hqItem .7s 1.24s var(--flow) both}
+.entry-paper .w-more a,.access-code .quiz-link{color:#645120;border-color:#d6bd82}
+@keyframes hqItem{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+#parent #parBox:has(.access-code){background:#fffcf4;color:#103e30;min-height:100svh}
+.access-code{position:relative;padding:clamp(54px,14svh,136px) clamp(18px,6vw,38px) 34px;text-align:center;isolation:isolate}
+.access-letter{width:92px;height:66px;margin:auto;position:relative;isolation:isolate}
+.access-letter .entry-tide{inset:0;height:100%;background:#114c3d;z-index:0;border-radius:11px;animation:hqFold 1.03s var(--flow) both;box-shadow:0 10px 24px #103e3030}
+.access-letter .entry-tide:before,.access-letter .entry-tide:after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(140deg,#398a6b,#0d4233);clip-path:polygon(0 100%,0 0,50% 56%,100% 0,100% 100%);animation:hqFlap .58s .33s var(--flow) both}
+.access-letter .entry-tide:after{background:linear-gradient(65deg,#0f513e,#267a5c);clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.access-letter:after{content:'✦';position:absolute;z-index:3;inset:50% auto auto 50%;background:#f5dc9b;color:#134a39;border-radius:50%;font:19px/26px serif;width:26px;height:26px;animation:hqSeal .44s .79s var(--flow) both}
+@keyframes hqFold{0%{transform:translateY(8svh) scale(9);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}40%{clip-path:polygon(0 0,100% 0,80% 100%,20% 100%)}82%{transform:scale(.88);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes hqFlap{from{opacity:0;transform:translateY(68%)}to{opacity:1;transform:none}}
+@keyframes hqSeal{from{transform:translate(-50%,-50%) scale(0) rotate(-100deg)}to{transform:translate(-50%,-50%) scale(1)}}
+.access-body{animation:hqItem .56s .64s var(--flow) both}
+#parBox .access-code h1{font:700 34px/1.6 'Amiri',serif;color:#123e31;margin:22px 0 3px}
+.access-code p{color:#526a5f;font-size:16px;line-height:1.8}
+.access-box{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(5px,1.8vw,10px);margin:27px auto 23px;max-width:370px}
+#pCode{position:absolute;inset:0;width:100%;height:100%;opacity:.01;background:transparent;color:transparent;caret-color:transparent;border:0;font:20px monospace;z-index:2}
+.access-box span{display:grid;place-items:center;border:1.5px solid #cdd9ce;background:white;border-radius:14px;aspect-ratio:.82;min-width:0;font:600 clamp(21px,6vw,27px) monospace;color:#114d38;transition:border-color .2s,box-shadow .2s}
+.access-box:focus-within span.current{border-color:#217354;box-shadow:0 0 0 3px #25745521}
+.access-box span:not(:empty){border-color:#89b499;animation:hqPop .3s var(--flow)}
+@keyframes hqPop{0%{transform:translateY(6px) scale(.86)}60%{transform:scale(1.05)}100%{transform:none}}
+.access-code #pGo{background:#10503c;color:white;border-radius:16px}
+.access-code .plain{color:#184936;margin-top:8px}
+.access-code .quiz-link{display:inline-block;margin-top:15px}
+.access-check{display:grid;place-items:center;min-height:122px;position:relative;margin:22px auto 0}
+.access-check i{position:absolute;display:block;width:14px;height:26px;border-radius:30px;background:var(--tone);animation:hqPetals 1.12s cubic-bezier(.52,.1,.4,.92) infinite;animation-delay:calc(-.105s * var(--n))}
+@keyframes hqPetals{0%{transform:rotate(0) translateY(-38px) rotate(35deg) scale(.75)}50%{transform:rotate(180deg) translateY(-42px) rotate(90deg)}100%{transform:rotate(360deg) translateY(-38px) rotate(35deg) scale(.75)}}
+.access-check svg{display:none}
+.access-check.done i{display:none}
+.access-check.done svg{display:block;width:84px;height:84px;background:linear-gradient(145deg,#38a27c,#0b4536);border-radius:50%;animation:hqPop .42s var(--flow)}
+.access-check.done path{fill:none;stroke:white;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;animation:hqTick .45s ease both}
+@keyframes hqTick{from{stroke-dashoffset:50}to{stroke-dashoffset:0}}
+.access-code.failed .access-box{animation:hqShake .4s ease}
+.access-code.failed span{border-color:#ba6258}
+@keyframes hqShake{25%,75%{transform:translateX(7px)}50%{transform:translateX(-7px)}}
+#login.revisit .entry-top .w-ring,#login.revisit .entry-top .w-title,#login.revisit .entry-paper,#login.revisit .entry-paper *{animation:none!important}
+#login.revisit .entry-tide{animation-delay:0s}
+@media(max-height:680px){.entry-top{min-height:210px;padding:18px 0 56px}.entry-top .w-ring{width:136px}.entry-paper{padding-top:0;padding-bottom:18px}.entry-paper .w-sub{margin-bottom:13px}.access-code{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){#login *,#parent .access-code *,#parent .access-code *:before,#parent .access-code *:after{animation:none!important}.access-letter:after{transform:translate(-50%,-50%)}.access-check i{transform:rotate(calc(var(--n)*45deg)) translateY(-38px)}}
+
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -1119,17 +1188,17 @@ html.lite .w-ring-c{animation:none;stroke-dashoffset:0}html.lite .w-seats circle
 
 &lt;div id="login" class="dark hidden"&gt;
   &lt;div class="w-card"&gt;
-    &lt;div class="w-ring" aria-hidden="true"&gt;
+    &lt;div class="entry-top"&gt;&lt;div class="entry-tide" aria-hidden="true"&gt;&lt;svg viewBox="0 0 520 200" preserveAspectRatio="none"&gt;&lt;path fill="#105540" style="--n:0" d="M0 70 C170 195 323 -110 520 54 V210H0Z"/&gt;&lt;path fill="#1d775b" style="--n:1" d="M0 87 C170 203 323 -72 520 76 V210H0Z"/&gt;&lt;path fill="#40a081" style="--n:2" d="M0 104 C170 211 323 -34 520 98 V210H0Z"/&gt;&lt;path fill="#91c9a4" style="--n:3" d="M0 121 C170 219 323 4 520 120 V210H0Z"/&gt;&lt;path fill="#edce87" style="--n:4" d="M0 138 C170 227 323 42 520 142 V210H0Z"/&gt;&lt;path fill="#fffcf4" style="--n:5" d="M0 155 C170 235 323 80 520 164 V210H0Z"/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div class="w-ring" aria-hidden="true"&gt;
       &lt;svg viewBox="0 0 220 220"&gt;&lt;circle class="w-ring-c" cx="110" cy="110" r="96"/&gt;
         &lt;g class="w-seats"&gt;&lt;circle cx="110.0" cy="14.0" r="5.5" style="--i:0"/&gt;&lt;circle cx="158.0" cy="26.9" r="4" style="--i:1"/&gt;&lt;circle cx="193.1" cy="62.0" r="4" style="--i:2"/&gt;&lt;circle cx="206.0" cy="110.0" r="4" style="--i:3"/&gt;&lt;circle cx="193.1" cy="158.0" r="4" style="--i:4"/&gt;&lt;circle cx="158.0" cy="193.1" r="4" style="--i:5"/&gt;&lt;circle cx="110.0" cy="206.0" r="4" style="--i:6"/&gt;&lt;circle cx="62.0" cy="193.1" r="4" style="--i:7"/&gt;&lt;circle cx="26.9" cy="158.0" r="4" style="--i:8"/&gt;&lt;circle cx="14.0" cy="110.0" r="4" style="--i:9"/&gt;&lt;circle cx="26.9" cy="62.0" r="4" style="--i:10"/&gt;&lt;circle cx="62.0" cy="26.9" r="4" style="--i:11"/&gt;&lt;/g&gt;&lt;/svg&gt;
       &lt;h1 class="w-title"&gt;حلقة&lt;/h1&gt;
     &lt;/div&gt;
-    &lt;p class="w-sub"&gt;دروس القرآن الكريم واللغة العربية عن بُعد، ودفتر لكل طالب يتابع فيه وليّ أمره حفظه وحضوره.&lt;/p&gt;
+    &lt;/div&gt;&lt;div class="entry-paper"&gt;&lt;h2&gt;أهلًا بك في حلقة&lt;/h2&gt;&lt;p class="w-sub"&gt;دروس القرآن الكريم واللغة العربية عن بُعد، ودفتر لكل طالب يتابع فيه وليّ أمره حفظه وحضوره.&lt;/p&gt;
     &lt;div class="w-ways"&gt;
-      &lt;button class="w-btn" id="loginBtn"&gt;&lt;span class="w-g"&gt;&lt;svg width="22" height="22" viewBox="0 0 48 48"&gt;&lt;path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/&gt;&lt;path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/&gt;&lt;path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/&gt;&lt;path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class="w-bt"&gt;&lt;b&gt;دخول المعلّم بحساب Google&lt;/b&gt;&lt;small&gt;أول مرة؟ يُنشأ حسابك تلقائيًّا&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;
-      &lt;button class="w-btn w-par" id="parBtn"&gt;&lt;span class="w-g w-key"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;circle cx="8" cy="15" r="4"/&gt;&lt;path d="M11 12l9-9M17 6l3 3M14 9l2 2"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class="w-bt"&gt;&lt;b&gt;متابعة ابني&lt;/b&gt;&lt;small&gt;بالرمز الذي أرسله المعلّم&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;button class="w-btn" id="loginBtn"&gt;&lt;span class="w-g"&gt;&lt;svg width="22" height="22" viewBox="0 0 48 48"&gt;&lt;path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/&gt;&lt;path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/&gt;&lt;path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/&gt;&lt;path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class="w-bt"&gt;&lt;b&gt;تجربة دخول المعلّم&lt;/b&gt;&lt;small&gt;دون حساب حقيقي&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;button class="w-btn w-par" id="parBtn"&gt;&lt;span class="w-g w-key"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;circle cx="8" cy="15" r="4"/&gt;&lt;path d="M11 12l9-9M17 6l3 3M14 9l2 2"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class="w-bt"&gt;&lt;b&gt;متابعة ابني&lt;/b&gt;&lt;small&gt;برمز التجربة DEMO00&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;
     &lt;/div&gt;
-    &lt;nav class="w-more"&gt;&lt;a href="?mushaf"&gt;افتح المصحف&lt;/a&gt;&lt;a href="?quiz"&gt;اختبر حفظك&lt;/a&gt;&lt;a href="#" data-act="privacy"&gt;الخصوصية&lt;/a&gt;&lt;/nav&gt;
+    &lt;nav class="w-more"&gt;&lt;a href="?mushaf"&gt;افتح المصحف&lt;/a&gt;&lt;a href="?quiz"&gt;اختبر حفظك&lt;/a&gt;&lt;a href="#" data-act="privacy"&gt;الخصوصية&lt;/a&gt;&lt;/nav&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 
@@ -1397,7 +1466,7 @@ class GoogleAuthProvider{}
 let callback;
 function change(on){store.currentUser=on?{uid:'preview',displayName:'معلّم تجريبي',emailVerified:false,getIdToken:async()=&gt;'dummy'}:null;return callback(store.currentUser)}
 const signInWithPopup=async()=&gt;change(true),signOut=async()=&gt;change(false),deleteUser=async()=&gt;{},reauthenticateWithPopup=async()=&gt;{};
-function onAuthStateChanged(a,cb){callback=cb;change(!window.previewMode)}
+function onAuthStateChanged(a,cb){callback=cb;change(false)}
 
 return { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup }})();
 const { getFirestore, doc, collection, setDoc, getDoc, getDocs, writeBatch, updateDoc, deleteDoc, addDoc, onSnapshot, query, orderBy }=(()=&gt;{let i=0;
@@ -4071,7 +4140,7 @@ $('yearIn').onchange = renderStats;
 $('stuSearch').oninput = renderHome;
 $('mPrev').onclick = () =&gt; { curMonth = shiftMonth(curMonth,-1); renderBook(); renderStats(); };
 $('mNext').onclick = () =&gt; { if (curMonth &lt; monthKey(Date.now())){ curMonth = shiftMonth(curMonth,1); renderBook(); renderStats(); } };
-$('parBtn').onclick = () =&gt; parentFlow();
+$('parBtn').onclick = () =&gt; { $('login').classList.add('revisit'); parentFlow(); };
 document.addEventListener('click', async e =&gt; {
   const b = e.target.closest('[data-cert]'); if (!b) return;
   const d = !$('parent').classList.contains('hidden') ? PAR.d : C.stuD; if (!d || !d.certs) return;
@@ -4091,7 +4160,14 @@ document.addEventListener('click', async e =&gt; {
   try{await familyRpc(PAR.kids[PAR.cur],'homework',{for:PAR.d.prog.at})}catch{toast('تعذّر حفظ الإنجاز');return}
   b.outerHTML = `&lt;div class="hw-ok"&gt;أُنجز الواجب، بارك الله فيك&lt;/div&gt;`; try { navigator.vibrate?.(40); } catch {}
 });
-$('loginBtn').onclick = () =&gt; signInWithPopup(auth, new GoogleAuthProvider()).catch(e=&gt;{ if (!/popup-closed|cancelled/.test(e.code||'')) alert('تعذّر تسجيل الدخول، يُرجى المحاولة مجددًا'); });
+$('loginBtn').onclick = () =&gt; {
+  const button=$('loginBtn');
+  if(button.disabled)return;
+  button.disabled=true;
+  const label=button.querySelector('small'), before=label.textContent;
+  label.textContent='جارٍ تسجيل الدخول…';
+  signInWithPopup(auth, new GoogleAuthProvider()).finally(()=&gt;{button.disabled=false;label.textContent=before}).catch(e=&gt;{ if (!/popup-closed|cancelled/.test(e.code||'')) alert('تعذّر تسجيل الدخول، يُرجى المحاولة مجددًا'); });
+};
 
 const fmtDur = ms =&gt; { const t = Math.max(0, Math.floor(ms/1000)), h = Math.floor(t/3600), m = Math.floor(t%3600/60), x = t%60; return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
 const CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -4164,28 +4240,73 @@ function parentFlow(){
 }
 function parentCodeView(add){
   PAR.unsub &amp;&amp; PAR.unsub(); PAR.unsub = null;
-  $('parBox').innerHTML = `&lt;div class="emb"&gt;&lt;svg viewBox="0 0 100 100"&gt;&lt;g fill="none" stroke="#e2c48a" stroke-width="2.5"&gt;&lt;rect x="23" y="23" width="54" height="54" rx="3"/&gt;&lt;rect x="23" y="23" width="54" height="54" rx="3" transform="rotate(45 50 50)"/&gt;&lt;/g&gt;&lt;circle cx="50" cy="50" r="19" fill="#e2c48a"/&gt;&lt;path d="M39 55.5c3.6-1.3 7.3-1 11 1.2 3.7-2.2 7.4-2.5 11-1.2V42.5c-3.6-1.3-7.3-1-11 1.2-3.7-2.2-7.4-2.5-11-1.2z" fill="#14513b"/&gt;&lt;path d="M50 43.7v13" stroke="#e2c48a" stroke-width="1.4"/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;h1&gt;${add?'إضافة ابن آخر':'متابعة ابني'}&lt;/h1&gt;
-    &lt;p class="muted"&gt;اكتب الرمز الذي أرسله لك المعلّم أو المعلّمة&lt;/p&gt;
-    &lt;input id="pCode" class="code-in" dir="ltr" maxlength="6" placeholder="K7M4P2" autocomplete="off" autocapitalize="characters"&gt;
-    &lt;button class="btn big block" id="pGo"&gt;دخول&lt;/button&gt;
-    ${add || PAR.kids.length ? `&lt;button class="btn plain block" id="pBack"&gt;رجوع&lt;/button&gt;` : `&lt;button class="btn plain block" id="pTeacher"&gt;أنا معلّم/معلّمة ←&lt;/button&gt;`}
-    &lt;a class="quiz-link" href="?quiz"&gt;اختبر حفظك للقرآن، مجانًا&lt;/a&gt;`;
-  const go = async () =&gt; {
-    const c = $('pCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
-    if (c.length !== 6){ toast('الرمز ٦ خانات'); return; }
-    $('pGo').disabled = true;
-    try {
-      const k=await rpc('/exchange',{code:c});
-      const i=PAR.kids.findIndex(z=&gt;z.room===k.room);
-      if (i &gt;= 0) PAR.kids[i] = k; else PAR.kids.push(k);
-      kidsSave(); parentKid(i &gt;= 0 ? i : PAR.kids.length - 1);
-    } catch(e){ console.error(e); toast(e.status===429?'محاولات كثيرة، حاول لاحقًا':'تعذّر التحقق، تأكد من الرمز والاتصال'); if($('pGo'))$('pGo').disabled = false; }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pause=ms=&gt;new Promise(r=&gt;setTimeout(r,reduced?0:ms));
+  $('parBox').innerHTML = `&lt;div class="access-code"&gt;
+    &lt;div class="access-letter" aria-hidden="true"&gt;&lt;div class="entry-tide" aria-hidden="true"&gt;&lt;svg viewBox="0 0 520 200" preserveAspectRatio="none"&gt;&lt;path fill="#105540" style="--n:0" d="M0 70 C170 195 323 -110 520 54 V210H0Z"/&gt;&lt;path fill="#1d775b" style="--n:1" d="M0 87 C170 203 323 -72 520 76 V210H0Z"/&gt;&lt;path fill="#40a081" style="--n:2" d="M0 104 C170 211 323 -34 520 98 V210H0Z"/&gt;&lt;path fill="#91c9a4" style="--n:3" d="M0 121 C170 219 323 4 520 120 V210H0Z"/&gt;&lt;path fill="#edce87" style="--n:4" d="M0 138 C170 227 323 42 520 142 V210H0Z"/&gt;&lt;path fill="#fffcf4" style="--n:5" d="M0 155 C170 235 323 80 520 164 V210H0Z"/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="access-body"&gt;
+      &lt;h1&gt;${add?'إضافة ابن آخر':'متابعة ابني'}&lt;/h1&gt;
+      &lt;p id="accessHint" aria-live="polite"&gt;للتجربة، اكتب الرمز &lt;b dir="ltr"&gt;DEMO00&lt;/b&gt;&lt;/p&gt;
+      &lt;div class="access-box" dir="ltr"&gt;
+        ${'&lt;span aria-hidden="true"&gt;&lt;/span&gt;'.repeat(6)}
+        &lt;input id="pCode" dir="ltr" aria-label="رمز الأسرة من ست خانات" maxlength="6" autocomplete="off" spellcheck="false" autocapitalize="characters"&gt;
+      &lt;/div&gt;
+      &lt;div class="access-check hidden" aria-hidden="true"&gt;
+        ${['#10513e','#16644c','#228365','#37a483','#58b18a','#91c99e','#e3c682','#c89c46'].map((tone,i)=&gt;`&lt;i style="--n:${i};--tone:${tone}"&gt;&lt;/i&gt;`).join('')}
+        &lt;svg viewBox="0 0 60 60"&gt;&lt;path d="M16 31l10 10 19-22"/&gt;&lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;button class="btn big block" id="pGo"&gt;دخول&lt;/button&gt;
+      ${add || PAR.kids.length ? `&lt;button class="btn plain block" id="pBack"&gt;رجوع&lt;/button&gt;` : `&lt;button class="btn plain block" id="pTeacher"&gt;أنا معلّم/معلّمة ←&lt;/button&gt;`}
+      &lt;a class="quiz-link" href="?quiz"&gt;اختبر حفظك للقرآن، مجانًا&lt;/a&gt;
+    &lt;/div&gt;&lt;/div&gt;`;
+  const input=$('pCode'),goBtn=$('pGo'),hint=$('accessHint'),root=input.closest('.access-code');
+  const box=input.parentNode,check=root.querySelector('.access-check'),slots=box.querySelectorAll('span');
+  const active=()=&gt;input.isConnected&amp;&amp;!$('parent').classList.contains('hidden');
+  const paint=()=&gt;{
+    slots.forEach((s,i)=&gt;{
+      const v=input.value[i]||'';
+      if(s.textContent!==v)s.textContent=v;
+      s.classList.toggle('current',i===Math.min(input.selectionStart??input.value.length,5));
+    });
   };
-  $('pGo').onclick = go; $('pCode').onkeydown = e =&gt; { if (e.key === 'Enter') go(); };
-  $('pCode').oninput = () =&gt; { $('pCode').value = $('pCode').value.toUpperCase(); };
+  input.oninput=()=&gt;{
+    root.classList.remove('failed');
+    const at=input.selectionStart;
+    input.value=input.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+    input.setSelectionRange(at,at);paint();
+  };
+  input.onclick=input.onkeyup=input.onfocus=paint;
+  const go=async()=&gt;{
+    if(goBtn.disabled)return;
+    const c=input.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(c.length!==6){toast('الرمز ٦ خانات');input.focus();return}
+    goBtn.disabled=true;input.blur();
+    root.classList.remove('failed');
+    box.classList.add('hidden');goBtn.classList.add('hidden');check.classList.remove('hidden');
+    hint.textContent='جارٍ التحقق من الرمز…';
+    const minimum=pause(1050);
+    try {
+      if(c!=='DEMO00')throw Error('preview');
+      await minimum;
+      if(!active())return;
+      check.classList.add('done');hint.textContent='تم التحقق من الرمز';
+      await pause(820);
+      if(!active())return;
+      parentDemo();
+    } catch(e){
+      await minimum;if(!active())return;
+      goBtn.disabled=false;goBtn.classList.remove('hidden');box.classList.remove('hidden');
+      check.classList.add('hidden');check.classList.remove('done');root.classList.add('failed');
+      hint.textContent=e.status===429?'محاولات كثيرة، حاول لاحقًا':'تعذّر التحقق، تأكد من الرمز والاتصال';
+      input.value='';paint();input.focus({preventScroll:true});
+    }
+  };
+  goBtn.onclick=go;input.onkeydown=e=&gt;{if(e.key==='Enter')go()};
   if ($('pBack')) $('pBack').onclick = () =&gt; parentKid(PAR.cur);
   if ($('pTeacher')) $('pTeacher').onclick = () =&gt; { lsSet('halaqa_mode', 'teacher'); show('login'); };
-  setTimeout(()=&gt;$('pCode')?.focus(),300);
+  paint();
+  setTimeout(()=&gt;{if(active()&amp;&amp;!goBtn.disabled)input.focus({preventScroll:true})},reduced?0:1050);
+
 }
 function parentKid(i){
   stopPrivate();
